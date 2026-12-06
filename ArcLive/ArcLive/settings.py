@@ -43,10 +43,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-ynvxo_4)0wex_8i@$f6a&2(wnsufh1$=m60@#%1eh#19gf6qyc'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['ymmtars.pythonanywhere.com', 'localhost', '127.0.0.1']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Application definition
 
@@ -112,20 +112,22 @@ connection = pymysql.connect(
 connection.close()
 
 
+SECRET_KEY = os.getenv('SECRET_KEY')
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'mysql_arclive',
-        'USER': 'Arisa.Y',
-        'PASSWORD': 'project1122',
-        'HOST': 'localhost',
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
         'PORT': '3306',
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        }
-        
+        'OPTIONS': {'charset': 'utf8mb4'},
     }
 }
+
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+
 
 
 # Password validation
