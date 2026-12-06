@@ -97,19 +97,6 @@ WSGI_APPLICATION = 'ArcLive.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-# 必要なライブラリをインポート
-import pymysql
-
-# MySQLに接続
-connection = pymysql.connect(
-    host='localhost',
-    user='Arisa.Y',
-    password= os.getenv('DB_PASSWORD'), #パスワードを隠すためのコード(.env内にはあるので読み取りは可能)
-    database='mysql_arclive'
-)
-
-# 接続を閉じる
-connection.close()
 
 
 SECRET_KEY = os.getenv('SECRET_KEY')
